@@ -5,18 +5,17 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
 
 const FORMULA =
-  "You are a senior TypeScript engineer. Build [APP]: [ONE-LINE GOAL], using [STACK]. " +
-  "Rules — non-negotiable: strict mode on; every value typed, no `any`, no `unknown` casts, " +
+  "You are a senior TypeScript engineer. Ship a clean, zero-bug [APP]: [ONE-LINE GOAL + ACCEPTANCE CRITERIA], using [STACK]. " +
+  "Rules — non-negotiable: tsconfig strict on; `tsc --noEmit` clean; every value typed, no `any`, no `as unknown as T` double-casts, " +
   "no `@ts-ignore`, no non-null assertions; every failure returns a typed Result or throws a " +
   "named error — never swallow errors, never leave a TODO, stub, or dead code. " +
-  "Deliver complete, runnable code in one pass — no follow-up round is assumed. " +
-  "Write tests for the happy path, every error branch, and one edge case per feature. " +
-  "Before you say shipped, verify: run the app once end to end, then `npm run build`, `npm run lint`, `npm test` until all " +
-  "three pass with zero errors and zero warnings; fix the code, never relax a check. " +
-  "Then prove it: paste all four checks' outputs, list every file you changed, and write " +
+  "Deliver runnable code in one pass — no follow-up round is assumed. " +
+  "Test the happy path, every error branch, and one edge case per feature. " +
+  "Before you say shipped: run the app end to end against those criteria, then `npm run build`, `npm run lint`, `npm test` " +
+  "until all pass with zero errors and zero warnings; fix the code, never relax a check. " +
+  "Then prove it: paste all four checks' outputs, list changed files, and write " +
   "one line per feature stating how you tested it. " +
-  "If a rule blocks you, redesign — do not bend the rule. " +
-  "Variants: [SCOPE=minimal|full] · [UI=none|cli|web].";
+  "Variants: [SCOPE=minimal|full, same rules] · [UI=none|cli|web].";
 
 const OUT = "/output/entry.txt";
 
